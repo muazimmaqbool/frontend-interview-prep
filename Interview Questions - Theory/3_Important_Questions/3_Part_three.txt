@@ -216,7 +216,7 @@ Answer:
 
     Here, handler keeps largeData alive because the closure references it.
 
-    ->Common Memory Leak:
+    ->Common Memory Leaks:
             Event listeners or timers are a common example:
 
             useEffect(() => {
