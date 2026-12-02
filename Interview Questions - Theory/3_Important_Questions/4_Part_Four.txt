@@ -35,41 +35,54 @@ Answer:
         while modern React can use the newer JSX runtime.
 
 ---------------------------------------------------------------------------------------------
-Question 2: What is the difference between a Higher Order Component and a custom hook?
+Question 2: How to display dynamic html data in react ?
 Answer:
-    Both are used for reusing logic, but they work differently.
+    We can render dynamic HTML content in React using: dangerouslySetInnerHTML. 
+            It accepts an object containing an __html property with the HTML string. 
+            However, injecting raw HTML can introduce XSS vulnerabilities,
+            so we should sanitize untrusted HTML using a library like DOMPurify before rendering it."
 
-    ->Higher-Order Component (HOC):
-        A function that takes a component and returns an enhanced component.
-        Example:
-            const withAuth = (Component) => {
-                                return (props) => {
-                                    return isLoggedIn
-                                    ? <Component {...props} />
-                                    : <Login />;
-                                };
-                            };
-            Usage: export default withAuth(Dashboard);
+    Follow-up interview question: 
+        Que: Why is it called dangerouslySetInnerHTML instead of simply innerHTML?
+        Ans: Because React intentionally makes developers aware that directly injecting HTML can be dangerous and may introduce XSS vulnerabilities.
 
-    ->Custom Hook:
-        A function that reuses stateful React logic between components.
-        Example:
-            const useAuth = () => {
-                const [isLoggedIn, setIsLoggedIn] = useState(false);
-                ......
-                ......
-                return { isLoggedIn, setIsLoggedIn };
-            };
+    Extra:
+        With Code:
+            import React from "react";
+            function App() {
+            const htmlContent = `
+                <h2>Hello React!</h2>
+                <p>This is dynamic HTML content.</p>
+                <button>Click Me</button>
+            `;
 
-            Usage: const { isLoggedIn } = useAuth();
+            return (
+                <div
+                dangerouslySetInnerHTML={{__html: htmlContent,}}
+                />
+            );
+            }
 
-    ->Key Difference:
-        | HOC                        | Custom Hook               |
-        | -------------------------- | ------------------------- |
-        | Enhances/wraps a component | Reuses logic              |
-        | Returns a component        | Returns values/functions  |
-        | Can cause wrapper/nesting  | Usually simpler           |
-        | Older pattern              | Preferred in modern React |
+            export default App;
+
+        When does it become useful?
+            Suppose your backend returns HTML content from a CMS, rich-text editor, or database.
+                const response = {content: "<h1>Welcome</h1><p>Dynamic content from API</p>"};
+                You can render it like this:
+                                <div dangerouslySetInnerHTML={{__html: response.content,}}/>
+
+        -> Now to make it safe installed DomPurify library using: npm install dompurify
+            import DOMPurify from "dompurify";
+            function App({ htmlContent }) {
+
+            const sanitizedHTML = DOMPurify.sanitize(htmlContent);
+
+            return (
+                <div
+                    dangerouslySetInnerHTML={{__html: sanitizedHTML,}}
+                />
+              );
+            }
 
 
 ---------------------------------------------------------------------------------------------
