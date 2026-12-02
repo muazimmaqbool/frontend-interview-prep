@@ -131,6 +131,7 @@ Answer:
                 ↓
             UI becomes interactive
 
+
 ---------------------------------------------------------------------------------------------
 Question 5: What are Generator Functions?
 Answer:
@@ -170,6 +171,7 @@ Answer:
 
         ->Interview one-liner:
             A generator is a function that can pause and resume its execution using yield and next().
+
 
 ---------------------------------------------------------------------------------------------
 Question 6: Difference between map(), filter(), reduce(), and forEach()?
@@ -212,7 +214,7 @@ Answer:
                         console.log(num);
                     });
 
-                    Use when you simply want to perform an operation for each element.
+                    Use when you simply want to perform an operation on each array element.
 
     Easy way to remember:
         map     → Change
