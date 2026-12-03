@@ -132,8 +132,8 @@ Answer:
                             Endpoints
         
         Interview answer:
-                An API is the complete interface through which applications communicate, 
-                while an endpoint is a specific location or route in that API that performs a particular operation.
+                -> An API is the complete interface through which applications communicate, 
+                -> while an endpoint is a specific location or route in that API that performs a particular operation.
 
         Easy way to remember:
                 API = whole restaurant menu
