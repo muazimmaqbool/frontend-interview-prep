@@ -154,7 +154,7 @@ Answer:
         ->What is Concurrent Rendering?
                 Concurrent Rendering is an engine update in React that allows React to work on multiple tasks at the same time
                    Interruptible: If React is rendering a heavy list and a user types in a box, React can pause the heavy job, handle the typing instantly, 
-                                  and then go back to the list
+                                  and then goes back to the list
                    Priority Scheduling: React ranks tasks by urgency. Typing and animations get high priority, while background data loading gets low priority
 
         ->How They Work Together:
