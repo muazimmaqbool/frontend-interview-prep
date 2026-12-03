@@ -173,7 +173,7 @@ Answer:
                                          |
                                 ┌────────┼────────┐
                                 ↓        ↓        ↓
-                        Server 1     Server 2  Server 3
+                            Server 1  Server 2  Server 3
         
                 Advantages:
                         - Handles large traffic efficiently.
@@ -188,7 +188,7 @@ Answer:
                 Increasing the resources of an existing server, such as CPU, RAM, or storage.
                 Example: Upgrade a server from 8 GB RAM to 32 GB RAM.
                                 Before: Server (4 CPU, 8 GB RAM)
-                                        ↓
+                                          ↓
                                 After:  Server (8 CPU, 32 GB RAM)
                 Advantages:
                         - Simple to implement.
@@ -200,18 +200,19 @@ Answer:
                         - A single server can remain a single point of failure.
 
         When would I choose each?
-                Horizontal Scaling	                          Vertical Scaling
+                Horizontal Scaling	                             Vertical Scaling
                 --------------------------------------------------------------------------
-                Large applications with growing traffic	        Small to medium applications
-                Need high availability	                        Need a quick performance boost
-                Workload can run across multiple servers	Application is difficult to distribute
-                Long-term scalability	                        Simpler short-term scaling
+                Large applications with growing traffic	    |    Small to medium applications
+                Need high availability	                    |    Need a quick performance boost
+                Workload can run across multiple servers    |	 Application is difficult to distribute
+                Long-term scalability	                    |    Simpler short-term scaling
 
         Interview answer:
-                Vertical scaling means increasing the CPU or RAM of an existing server, while horizontal scaling means adding more servers to distribute the workload.
-                I would choose vertical scaling for smaller applications because it's simpler and faster to implement. 
-                For large applications expecting high traffic and requiring high availability, I would prefer horizontal scaling with load balancing.
-                Both can also be combined depending on the application's requirements.
+                -> Vertical scaling means increasing the CPU or RAM of an existing server, while horizontal scaling means adding more servers to distribute the workload.
+                -> I would choose vertical scaling for smaller applications because it's simpler and faster to implement. 
+                -> For large applications expecting high traffic and requiring high availability, I would prefer horizontal scaling with load balancing.
+                -> Both can also be combined depending on the application's requirements.
+
 
 --------------------------------------------------------------------------------------------------------
 Question 7: What is Load Balancing, and how does it improve application performance and availability?
