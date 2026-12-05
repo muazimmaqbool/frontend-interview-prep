@@ -221,9 +221,10 @@ Question 7: What is Load Balancing, and how does it improve application performa
 Answer:
         What is Load Balancing?
                 Load balancing is the process of distributing incoming requests across multiple servers so that no single server becomes overloaded.
+
            It improves:
                 - Performance: Distributes traffic across servers, reducing overload and improving response times.
-                - Availability: If one server fails, requests can be sent to healthy servers.
+                - Availability: If one server fails, the requests can be sent to healthy servers.
                 - Scalability: More servers can be added as traffic increases.
 
            Simple Architecture:
