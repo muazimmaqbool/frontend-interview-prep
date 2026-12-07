@@ -1,0 +1,24 @@
+Question: how does instagram handles 1M likes at the same time?
+Answer:
+    Interview answer:
+        Instagram can handle 1 million likes simultaneously using distributed architecture:
+            1. Load Balancer: Distributes incoming requests across multiple servers.
+            2. Horizontal Scaling: Adds more application servers to handle traffic.
+            3. Redis: Handles fast like counters using atomic increments.
+            4. Kafka: Queues like events for asynchronous processing.
+            5. Database Sharding: Distributes like records across multiple database partitions.
+            6. Idempotency: Prevents duplicate likes from the same user.
+            7. Eventual Consistency: Updates displayed like counts asynchronously.
+
+        Simple flow:
+            1 Million Users
+                ↓
+            Load Balancer
+                ↓
+            Multiple API Servers
+                ↓
+              Redis
+                ↓
+              Kafka
+                ↓
+            Database + Background Workers
