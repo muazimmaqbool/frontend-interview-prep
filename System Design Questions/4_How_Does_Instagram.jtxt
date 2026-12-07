@@ -27,6 +27,7 @@ Answer:
     ->Full explanation:
 
         1. What happens when 1 million users like a post?
+        -------------------------------------------------
             Imagine you upload a reel, and suddenly it goes viral. One million users tap the Like button within a few seconds.
                 Each like generates a request:
                     POST /api/posts/123/like
@@ -42,4 +43,44 @@ Answer:
 
                     We need a better architecture.
 
-        
+        2. The scalable architecture:
+        -----------------------------
+            Instead of making every request update the same database row, distribute the workload.
+                                                1 Million Users
+                                     (Like requests arriving concurrently)
+                                                      |
+                                                      |
+                                                      ↓
+                                            Load Balancer / API Gateway
+                                (Distributes requests across application servers)
+                                                      |
+                                                      |
+                        _______________________________________________________________
+                        |       ↓                      ↓                      ↓       |
+                        |    Server 1              Server 2                Server 3   |
+                        |   (like api)            (like api)              (like api)  |
+                        _______________________________________________________________
+                                                     |
+                                                     |
+                                                     ↓ 
+                                                   Redis
+                                    (Fast counters and deduplication)
+                                                     |
+                                                     |
+                                                     ↓ 
+                                             Kafka / Message Queue
+                                 (Buffers events for asynchronous processing)
+                                                     |
+                                                     |
+                                                     ↓ 
+                        --------------------------------------------------------------
+                        |  Like Database                         Counter Workers     |
+                        | (Who like the post)                    (Aggregate likes)   |
+                        |                                                            |
+                        ---------------------------------------------------------------
+
+                This is an illustrative architecture, not a claim about Instagram's exact internal implementation.
+
+        3. Important techniques:
+        -------------------------
+            
