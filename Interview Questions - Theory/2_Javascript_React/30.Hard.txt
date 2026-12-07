@@ -169,7 +169,9 @@
 14. What is a Pure Component?
     Answer:
         A pure component re-renders only when props or state change.
-        It performs shallow comparison and improves performance.
+                or
+        A Pure Component in React is a component that renders the exact same output for the exact same state and props. 
+        It is used to optimize performance by preventing unnecessary re-renders
 
 ----------------------------------------------------------
 15. Explain React keys.
