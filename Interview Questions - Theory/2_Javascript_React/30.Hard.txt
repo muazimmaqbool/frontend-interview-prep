@@ -16,7 +16,7 @@
         During execution, memory allocation happens first, followed by code execution.
 
         Javascript execution context vs Javascript runtime environment?
-        -> JavaScript Execution Context is not the same as the JavaScript Runtime.
+        -> JavaScript Execution Context is not same as the JavaScript Runtime.
           While they work together closely to execute your code, they exist at different levels of the JavaScript ecosystem. 
           An Execution Context is an abstract internal environment created by the engine to evaluate specific code, 
           whereas the JavaScript Runtime is the entire surrounding infrastructure that makes
@@ -136,17 +136,23 @@
         React.memo prevents unnecessary component re-renders by memoizing the components output.
         It improves performance when props remain unchanged.
 
+        React.memo returns a memoized React component
+
 -------------------------------------------------------------
 11. Explain useMemo.
     Answer:
         useMemo caches expensive calculations of a function and recalculates them only when dependencies change.
         This reduces unnecessary computations.
 
+        useMemo returns a cached value
+
 ----------------------------------------------------------
 12. Explain useCallback.
     Answer:
         useCallback memoizes functions so that they are re-created only when dependencies change.
         It helps avoid unnecessary child component renders.
+
+        useCallback returns a cached function
 
 ----------------------------------------------------------
 13. What is Redux middleware?
