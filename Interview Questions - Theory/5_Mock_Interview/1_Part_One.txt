@@ -117,3 +117,66 @@ Answer:
             - All three are performance optimization tools, not requirements for every component.
             - Memoization has its own overhead, so use it when there's a measurable benefit.
             - React.memo does not prevent re-renders caused by a component's own state or consumed context changing.
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 4 – Practical React Scenario (Advanced)
+    Imagine you have a parent component containing:
+        - A search input.
+        - A list of 500 employees.
+        - An EmployeeCard child component for each employee.
+    Whenever you type something in the search input, the entire list appears to re-render, making the UI slow.
+
+    How would you optimize this component?
+
+    Explain your approach and which React optimization techniques you would use.
+
+    Answer as if you're explaining your solution to a senior engineer.
+
+Answer:
+    I would approach this problem in the following steps:
+
+    1. Separate the search component:
+        I would move the search input and its state into a separate component so that typing doesn't unnecessarily trigger updates in unrelated parts of the application.
+
+    2. Implement debouncing
+        I would debounce the search input to avoid filtering or making API requests on every keystroke.
+        For example, wait 300–500ms after the user stops typing before executing the search.
+
+    3. Use React.memo
+        I would wrap the EmployeeCard component with React.memo so that it doesn't re-render when its props haven't changed.
+            const EmployeeCard = React.memo(({ employee }) => {
+                return <div>{employee.name}</div>;
+            });
+
+    4. Use useMemo
+        I would memoize the filtered employee list so that filtering doesn't execute unnecessarily on every render.
+        const filteredEmployees = useMemo(() => {
+            return employees.filter(employee =>
+                employee.name.toLowerCase().includes(search.toLowerCase())
+            );
+        }, [employees, search]);
+
+    5. Use useCallback:
+        If I'm passing event handlers to memoized child components, I would use useCallback to maintain stable function references.
+        const handleEmployeeClick = useCallback((id) => {
+            console.log(id);
+        }, []);
+
+    6. Implement virtualization
+        If the list contains hundreds or thousands of employees, I would consider list virtualization using libraries like react-window.
+        Instead of rendering all 500 employees simultaneously, it renders only the items currently visible in the viewport.
+
+    7. Use React Query for API-based searching
+        If employees are fetched from an API, I would use TanStack Query (React Query) for:
+        - Caching API responses.
+        - Avoiding unnecessary network requests.
+        - Managing loading and error states.
+        - Reusing previously fetched search results.
+
+    Interview-ready summary
+        "I would first identify the actual performance bottleneck using React DevTools Profiler. 
+        Then I would separate the search functionality, implement debouncing, memoize employee cards using React.memo, 
+        and use useMemo for expensive filtering operations. I would use useCallback when passing functions to memoized children. 
+        For large datasets, I would implement virtualization. If searching involves API calls, 
+        I would use TanStack Query for caching and server-state management."
