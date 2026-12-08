@@ -123,4 +123,16 @@ Answer:
 
                 Kafka absorbs traffic bursts and allows consumers to process events at their own pace.
 
-                
+            D. Prevent duplicate likes
+                What if someone double-taps the Like button or their network retries the request?
+                We must ensure one user can like one post only once.
+                Database constraint:
+                    CREATE TABLE likes (
+                        user_id BIGINT,
+                        post_id BIGINT,
+                        created_at TIMESTAMP,
+
+                        UNIQUE(user_id, post_id)
+                    );
+                Now duplicate requests cannot create duplicate likes.
+                This is called idempotency.
