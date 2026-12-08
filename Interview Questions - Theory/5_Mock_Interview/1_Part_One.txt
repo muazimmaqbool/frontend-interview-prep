@@ -61,4 +61,59 @@ Answer:
         - Different state value → React schedules a render.
         - New object reference → React considers it different, even if its properties are identical.
 
+
 --------------------------------------------------------------------------------------------------------------------------
+Question 3 – React Hooks (Intermediate):
+    What is the difference between useMemo, useCallback, and React.memo?
+
+    Explain:
+    1. What problem does each solve?
+    2. When would you use them in a real-world React application?
+    3. Can you give a practical example of each?
+
+Answer:
+    1. useMemo:
+        useMemo memoizes the result of a calculation and recalculates it only when its dependencies change
+
+        Example:
+            const expensiveValue = useMemo(() => {
+                return products.filter(product => product.price > 1000);
+            }, [products]);
+
+        Real-world use case: Filtering or sorting thousands of products in an e-commerce application.
+
+    2. useCallback:
+        useCallback memoizes a function reference and returns the same function between renders unless its dependencies change.
+
+        Example:
+            const handleClick = useCallback(() => {
+                console.log("Button clicked");
+            }, []);
+
+        Real-world use case: Passing callbacks to memoized child components to avoid unnecessary re-renders caused by new function references.
+
+    3. React.memo:
+        React.memo is a higher-order component that memoizes a functional component.
+        It prevents unnecessary re-renders when its props haven't changed according to its default shallow comparison.
+
+        Example:
+            const UserCard = React.memo(({ user }) => {
+                console.log("UserCard rendered");
+                return <h2>{user.name}</h2>;
+            });
+
+        Real-world use case: In a dashboard containing hundreds of user cards, preventing unchanged cards from re-rendering when their parent updates.
+
+    -> Quick comparison:
+            Feature             	What it memoizes
+            -------------------------------------------
+            useMemo	                Calculated value
+            useCallback	            Function reference
+            React.memo	            Component rendering based on props
+
+    -> Important interview points
+            - useMemo and useCallback are React hooks.
+            - React.memo is a higher-order component.
+            - All three are performance optimization tools, not requirements for every component.
+            - Memoization has its own overhead, so use it when there's a measurable benefit.
+            - React.memo does not prevent re-renders caused by a component's own state or consumed context changing.
