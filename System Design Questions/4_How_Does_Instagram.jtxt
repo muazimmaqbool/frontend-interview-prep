@@ -112,7 +112,7 @@ Answer:
                     The total is calculated by adding them together.
                     This distributes write pressure across multiple keys and potentially multiple Redis nodes.
 
-            C. Kafka for asynchronous processing
+            C. Kafka for asynchronous processing:
                 Do not make every operation wait for all downstream processing.
                 When a user likes a post:
                     1. Record the like.
@@ -123,7 +123,7 @@ Answer:
 
                 Kafka absorbs traffic bursts and allows consumers to process events at their own pace.
 
-            D. Prevent duplicate likes
+            D. Prevent duplicate likes:
                 What if someone double-taps the Like button or their network retries the request?
                 We must ensure one user can like one post only once.
                 Database constraint:
@@ -136,3 +136,17 @@ Answer:
                     );
                 Now duplicate requests cannot create duplicate likes.
                 This is called idempotency.
+
+            E. Eventual consistency:
+                Suppose a post has 999,999 likes.
+                One million users like it.
+                
+                The displayed count might temporarily show:
+                    - 1,000,000
+                    - 1,000,005
+                    - 1,000,010
+
+                Why?
+                    Because background workers process events asynchronously.
+                    The count may be slightly delayed, but eventually it converges to the correct value.
+                    The actual like relationship must remain correct even if the displayed aggregate count is temporarily stale.
