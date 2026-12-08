@@ -1,0 +1,64 @@
+Question 1 – React Internals:
+    What happens internally when you update the state of a React component using useState?
+
+    Explain the complete process, starting from calling the state setter function until React updates the UI in the browser.
+
+    Consider:
+    - What triggers a re-render?
+    - What is the role of the reconciliation process?
+    - How does React update the actual DOM?
+    - Does every state update necessarily cause a DOM update?
+
+    Take your time. Answer as if you're sitting in a real technical interview.
+
+Answer:
+    -> When we update state using the useState setter function, React schedules an update for that component.
+    -> During the render phase, React executes the component again and generates a new React element tree.
+    -> React then performs reconciliation, comparing the new tree with the previous one to identify what has changed.
+    -> Once React determines the necessary changes, it enters the commit phase and applies the required updates to the actual DOM.
+    -> It's important to understand that every state update doesn't necessarily result in a DOM update. 
+         component may re-render while producing the same output, in which case React might not need to make any DOM changes."
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+Question 2 - Consider this component:
+    function Counter() {
+    const [count, setCount] = useState(0);
+
+    console.log("Component rendered");
+
+    return (
+        <div>
+            <h1>{count}</h1>
+            <button onClick={() => setCount(0)}>
+                Update Count
+            </button>
+        </div>
+      );
+    }
+    If you click the button multiple times, will Component rendered be printed every time? Why or why not?
+    Explain the role of React's state equality check and Object.is() in your answer.
+
+Answer:
+    No, React will not necessarily re-render the component every time you click the button.
+    Here's why:
+        1. Initially, count is 0.
+        2. When we click the button, setCount(0) requests an update with the same value.
+        3. React compares the current state with the new state using Object.is().
+        4. Since Object.is(0, 0) returns true, React can skip the re-render because the state hasn't changed.
+
+    Important interview concept:
+        React uses Object.is() to compare the previous and next state values.
+
+    For example:
+        Object.is(10, 10); // true
+        Object.is(10, 20); // false
+        Object.is(NaN, NaN); // true
+        Object.is({}, {}); // false
+
+    Remember this:
+        - Same primitive state value → React can bail out.
+        - Different state value → React schedules a render.
+        - New object reference → React considers it different, even if its properties are identical.
+
+--------------------------------------------------------------------------------------------------------------------------
