@@ -112,4 +112,15 @@ Answer:
                     The total is calculated by adding them together.
                     This distributes write pressure across multiple keys and potentially multiple Redis nodes.
 
-            
+            C. Kafka for asynchronous processing
+                Do not make every operation wait for all downstream processing.
+                When a user likes a post:
+                    1. Record the like.
+                    2. Publish a like event.
+                    3. Return a successful response.
+                    4. Kafka consumers process events in the background.
+                    5. Workers update aggregated counters and analytics.
+
+                Kafka absorbs traffic bursts and allows consumers to process events at their own pace.
+
+                
