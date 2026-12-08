@@ -83,12 +83,33 @@ Answer:
 
         3. Important techniques:
         -------------------------
-            A. Load balancing
+            A. Load balancing:
                 Instead of sending one million requests to a single server, distribute them across multiple application servers.
                 For example:
                     - Server 1: 100,000 requests
                     - Server 2: 100,000 requests
                     - Server 3: 100,000 requests
                     - More servers handle the remaining traffic.
-                    
+
                 The servers can scale horizontally by adding more instances.
+
+            B. Redis for fast counters:
+                -> Redis supports atomic increment operations.
+                    await redis.incr(`post:${postId}:likes`);
+
+                Note: But even a single Redis key can become a bottleneck for an extremely popular post.
+
+                -> Solution: Sharded counters.
+                    Instead of one counter: post:123:likes = 1000000
+
+                    Create multiple counters:
+                        post:123:likes:0 = 100000
+                        post:123:likes:1 = 150000
+                        post:123:likes:2 = 200000
+                        post:123:likes:3 = 250000
+                        post:123:likes:4 = 300000
+
+                    The total is calculated by adding them together.
+                    This distributes write pressure across multiple keys and potentially multiple Redis nodes.
+
+            
