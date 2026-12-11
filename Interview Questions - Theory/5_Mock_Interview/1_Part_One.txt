@@ -236,3 +236,45 @@ Answer:
             6. However, the existing timeout callback still references the previous render's count.
                Therefore, after three seconds, the console prints 0.
             
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+Question 6 – React Hooks (Advanced)
+Consider this code:
+    function Counter() {
+    const [count, setCount] = useState(0);
+
+    const handleClick = () => {
+        setCount(count + 1);
+        setCount(count + 1);
+        setCount(count + 1);
+    };
+
+    return (
+        <>
+        <h1>{count}</h1>
+        <button onClick={handleClick}>Increment</button>
+        </>
+    );
+    }
+    Question:
+        1. What will be the final value of count after clicking the button once?
+        2. Why doesn't it increase by 3?
+        3. How would you modify this code to increase the count by 3?
+
+Answer:
+    1. Final value: 1
+        All three setCount(count + 1) calls use the same count value from the current render, which is 0.
+        So effectively, React receives:
+                setCount(1);
+                setCount(1);
+                setCount(1);
+
+    2. Why doesn't it increase by 3?
+        Because React batches state updates, and all three calls use the same stale state value.
+
+    3. How to increase it by 3?
+        Use functional state updates:
+                setCount(prev => prev + 1);
+                setCount(prev => prev + 1);
+                setCount(prev => prev + 1);
+            Now React processes each update using the previous update's result, so output is: 3
