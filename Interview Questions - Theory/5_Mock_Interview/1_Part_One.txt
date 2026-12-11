@@ -180,3 +180,59 @@ Answer:
         and use useMemo for expensive filtering operations. I would use useCallback when passing functions to memoized children. 
         For large datasets, I would implement virtualization. If searching involves API calls, 
         I would use TanStack Query for caching and server-state management."
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+Question 5 – React Hooks (Advanced)
+Consider this code:
+    function Counter() {
+    const [count, setCount] = useState(0);
+
+    const handleClick = () => {
+        setTimeout(() => {
+        console.log(count);
+        }, 3000);
+    };
+
+    return (
+        <button onClick={handleClick}>
+        Click Me
+        </button>
+    );
+    }
+
+    Suppose you click the button when count = 0, and then the count changes to 5 before the timeout executes.
+    What will be printed in the console: 0 or 5? Why?
+    Explain the concept of closures and stale closures in React.
+
+Answer:
+    Correct output: 0
+    The console will print 0, not 5.
+
+    1. Why does this happen?
+        This happens because of JavaScript closures.
+        A closure is created when a function remembers variables from its lexical scope, even after the outer function has finished executing.
+        
+        In React, every render creates a new execution context for the component. 
+        Functions created during that render capture the state values belonging to that particular render.
+
+        Example:
+             return (
+                <>
+                    <h1>{count}</h1>
+                    <button onClick={handleClick}>Click</button>
+                    <button onClick={() => setCount(5)}>
+                        Set Count to 5
+                    </button>
+                </>
+            );
+
+        Execution flow:
+            1. Initially, count = 0.
+            2. You click the first button i.e handleClick is called.
+            3. The handleClick function captures count = 0.
+            4. You update the state to 5.
+            5. React re-renders the component.
+            6. However, the existing timeout callback still references the previous render's count.
+               Therefore, after three seconds, the console prints 0.
+            
