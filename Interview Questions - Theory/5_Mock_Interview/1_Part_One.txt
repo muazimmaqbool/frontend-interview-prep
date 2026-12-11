@@ -278,3 +278,38 @@ Answer:
                 setCount(prev => prev + 1);
                 setCount(prev => prev + 1);
             Now React processes each update using the previous update's result, so output is: 3
+
+
+--------------------------------------------------------------------------------------------------------------------
+Question 7 – React Hooks
+    What is the difference between useEffect and useLayoutEffect? When would you use each in a real-world application?
+
+Answer:
+    Both are React hooks used to handle side effects, but they differ in execution timing.
+
+    1. useEffect:
+        - Runs after React commits DOM changes and generally after the browser paints.
+        - Does not block browser painting.
+        - Used for API calls, subscriptions, event listeners, timers, etc.
+
+    2. useLayoutEffect:
+        - Runs synchronously after DOM mutations but before the browser paints.
+        - Blocks browser painting until its callback finishes.
+        - Used when you need to measure DOM elements or synchronously adjust layouts to prevent visual flickering.
+
+    Example:
+        useEffect(() => {
+            fetchUsers();
+        }, []);
+
+        useLayoutEffect(() => {
+            const height = elementRef.current.offsetHeight;
+            console.log(height);
+        }, []);
+
+
+    Interview summary
+        "useEffect is preferred for most side effects because it doesn't block painting. 
+         useLayoutEffect is used when DOM measurements or layout updates must happen before the browser paints."
+
+    Remember: Prefer useEffect by default; use useLayoutEffect only when necessary.
