@@ -380,3 +380,37 @@ Answer:
 
     Interview summary:
         "Controlled components provide better control over form data and validation, whereas uncontrolled components rely on the DOM to manage input values."
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+Question 11 – React Internals (Advanced)
+    What is React Fiber, and why did React introduce it?
+
+    Explain:
+        1. What problem did the older reconciliation algorithm have?
+        2. How does Fiber improve rendering?
+        3. What is the difference between the render phase and commit phase?
+
+Answer:
+    ->What is React Fiber?
+        React Fiber is the reconciliation engine introduced in React 16 to improve how React handles rendering and updates.
+
+    ->Why was it introduced?
+        The older reconciliation process was synchronous and couldn't easily pause rendering, which could cause UI blocking during complex updates.
+
+    ->How does Fiber improve rendering?
+        - Breaks rendering work into smaller units.
+        - Allows React to prioritize important updates.
+        - Can pause, resume, or abandon rendering work.
+        - Improves responsiveness during complex UI updates.
+
+    ->Render Phase vs Commit Phase:
+        Render Phase	                        Commit Phase
+        -------------------------------------------------------------------
+        Calculates required changes	            Applies changes to the DOM
+        Can be interrupted	                    Cannot be interrupted
+        Reconciliation happens	                DOM mutations happen
+
+    ->Interview summary:
+        "React Fiber makes rendering more flexible by breaking work into smaller units and allowing React to prioritize updates. 
+         This helps keep applications responsive, especially during complex rendering."
