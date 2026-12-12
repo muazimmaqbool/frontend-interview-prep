@@ -1,0 +1,52 @@
+Question 1: What is Next.js?
+Answer:
+    Next.js is a React framework used to build fast, scalable, and SEO-friendly web applications.
+
+    React helps us build user interfaces, 
+    while Next.js provides additional features such as:
+        - File-based routing.
+        - Server-side rendering (SSR).
+        - Static site generation (SSG).
+        - Server Components and Client Components.
+        - API routes.
+        - Image optimization.
+        - Metadata and SEO.
+        - Data fetching and caching.
+        - Backend functionality.
+
+    In simple words: React is a library for building UI, whereas Next.js is a framework that provides tools and structure to build complete web applications.
+
+    [
+        Library: A library is a collection of focused, pre-written functions, classes, or modules designed to solve a specific problem
+        Framework: A framework is a complete foundation or skeleton for building an entire application. 
+                   It provides the overall architecture, enforces specific rules, and dictates how your project is structured.
+    ]
+
+
+------------------------------------------------------------------------------------------------------------------------------------------
+Question 2: what is the difference betweenReact vs Next.js?
+Answer:
+        React	                               Next.js
+        -------------------------------------------------------------------------------
+        UI library	                          React framework
+        Requires routing library	          Built-in file-based routing
+        Usually client-rendered	              Supports server and client rendering
+        SEO requires additional setup	      Built-in metadata support
+        Backend needs separate setup	      Supports Route Handlers and Server Actions
+        Manual optimization	                  Built-in optimization features
+
+
+----------------------------------------------------------------------------------------------------------------------------------------
+Question 3: What are static and dynamic components?
+Answer:
+    In web and UI development, static components display fixed, unchanging content or structure, 
+    while dynamic components adapt their content, layout, or behavior based on changing data, state, or user interaction.
+
+    In the Next.js App Router, static and dynamic components refer to when a component's HTML is generated—either
+    ahead of time at build time (static) or fresh on the server for every user request (dynamic).
+
+    Rather than forcing an entire page to be strictly static or dynamic, 
+    Next.js allows you to mix both types on the exact same page using features like Partial Prerendering (PPR) and React Suspense.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------
