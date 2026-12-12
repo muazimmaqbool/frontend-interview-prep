@@ -383,7 +383,7 @@ Answer:
 
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
-Question 11 – React Internals (Advanced)
+Question 10 – React Internals (Advanced)
     What is React Fiber, and why did React introduce it?
 
     Explain:
@@ -414,3 +414,12 @@ Answer:
     ->Interview summary:
         "React Fiber makes rendering more flexible by breaking work into smaller units and allowing React to prioritize updates. 
          This helps keep applications responsive, especially during complex rendering."
+
+    ->Extra:
+        -What is commit phase in react:
+            The commit phase is the step where React takes the UI changes calculated during rendering and applies them to the real browser DOM
+
+        -What is rendering phase in react:
+            The render phase is the step where React calls your components to figure out what the UI should look like based on current props, state, 
+            and context—without touching the actual DOM yet. 
+            Once it calculates the changes, React moves on to the commit phase to update the browser DOM
