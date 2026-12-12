@@ -313,3 +313,34 @@ Answer:
          useLayoutEffect is used when DOM measurements or layout updates must happen before the browser paints."
 
     Remember: Prefer useEffect by default; use useLayoutEffect only when necessary.
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+Question 8 – React Performance (Intermediate–Advanced)
+    Suppose you have a React application where multiple components share the same user authentication data.
+
+    Would you use Context API or Redux for state management?
+        Explain:
+        1. When would you choose Context API?
+        2. When would you choose Redux?
+        3. What performance issues can occur when using Context API?
+
+Answer:
+    1. Context API:
+        - Best for sharing global data like authentication, theme, and language.
+        - Built into React; no additional library required.
+        - Suitable for relatively simple state management.
+
+    2. Redux:
+        - Better for complex applications with frequently changing shared state.
+        - Provides centralized state management, predictable updates, middleware, and Redux DevTools.
+        - Useful when multiple components depend on complex state updates.
+
+    3. Context API performance issues:
+        - When a Context value changes, all components consuming that context may re-render.
+        - We can optimize this by splitting contexts, memoizing provider values, and using React.memo where appropriate.
+
+    Interview-ready summary:
+        "I would use Context API for simple global state like authentication and theme. 
+        For complex applications with frequent state updates and multiple dependencies, I would prefer Redux Toolkit because it provides better 
+             state organization, predictable updates, and debugging capabilities."
