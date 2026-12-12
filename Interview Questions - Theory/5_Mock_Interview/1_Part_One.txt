@@ -344,3 +344,39 @@ Answer:
         "I would use Context API for simple global state like authentication and theme. 
         For complex applications with frequent state updates and multiple dependencies, I would prefer Redux Toolkit because it provides better 
              state organization, predictable updates, and debugging capabilities."
+
+
+-----------------------------------------------------------------------------------------------------------------------------------
+Question 9 – React Rendering
+    What is the difference between controlled and uncontrolled components in React?
+    Explain with a practical example of handling form inputs.
+
+Answer:
+    1. Controlled Components:
+        - Form data is managed by React state.
+        - Input value is controlled using value and onChange.
+        - Usefulfor validation and dynamic forms.
+
+        Example:
+            const [name, setName] = useState("");
+            <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+            />
+
+
+    2. Uncontrolled Components:
+        - Form data is managed by the DOM itself.
+        - We access values using useRef.
+        - Useful for simple forms where we don't need to track every input change.
+
+        Example:
+            const nameRef = useRef();
+
+            <input ref={nameRef} />
+
+            console.log(nameRef.current.value);
+
+
+    Interview summary:
+        "Controlled components provide better control over form data and validation, whereas uncontrolled components rely on the DOM to manage input values."
