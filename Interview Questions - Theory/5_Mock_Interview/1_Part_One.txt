@@ -4,10 +4,10 @@ Question 1 – React Internals:
     Explain the complete process, starting from calling the state setter function until React updates the UI in the browser.
 
     Consider:
-    - What triggers a re-render?
-    - What is the role of the reconciliation process?
-    - How does React update the actual DOM?
-    - Does every state update necessarily cause a DOM update?
+        - What triggers a re-render?
+        - What is the role of the reconciliation process?
+        - How does React update the actual DOM?
+        - Does every state update necessarily cause a DOM update?
 
     Take your time. Answer as if you're sitting in a real technical interview.
 
@@ -17,7 +17,7 @@ Answer:
     -> React then performs reconciliation, comparing the new tree with the previous one to identify what has changed.
     -> Once React determines the necessary changes, it enters the commit phase and applies the required updates to the actual DOM.
     -> It's important to understand that every state update doesn't necessarily result in a DOM update. 
-         component may re-render while producing the same output, in which case React might not need to make any DOM changes."
+       component may re-render while producing the same output, in which case React might not need to make any DOM changes."
 
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
