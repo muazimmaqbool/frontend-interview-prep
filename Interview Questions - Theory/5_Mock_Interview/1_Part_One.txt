@@ -36,7 +36,7 @@ Question 2 - Consider this component:
         </div>
       );
     }
-    If you click the button multiple times, will Component rendered be printed every time? Why or why not?
+    If you click the button multiple times, will 'Component rendered' be printed every time? Why or why not?
     Explain the role of React's state equality check and Object.is() in your answer.
 
 Answer:
@@ -67,9 +67,9 @@ Question 3 – React Hooks (Intermediate):
     What is the difference between useMemo, useCallback, and React.memo?
 
     Explain:
-    1. What problem does each solve?
-    2. When would you use them in a real-world React application?
-    3. Can you give a practical example of each?
+        1. What problem does each solve?
+        2. When would you use them in a real-world React application?
+        3. Can you give a practical example of each?
 
 Answer:
     1. useMemo:
@@ -124,12 +124,12 @@ Question 4 – Practical React Scenario (Advanced)
     Imagine you have a parent component containing:
         - A search input.
         - A list of 500 employees.
-        - An EmployeeCard child component for each employee.
+        - An EmployeeCard child component for each employee. 
     Whenever you type something in the search input, the entire list appears to re-render, making the UI slow.
 
-    How would you optimize this component?
+    > How would you optimize this component?
 
-    Explain your approach and which React optimization techniques you would use.
+    > Explain your approach and which React optimization techniques you would use.
 
     Answer as if you're explaining your solution to a senior engineer.
 
@@ -169,10 +169,10 @@ Answer:
 
     7. Use React Query for API-based searching
         If employees are fetched from an API, I would use TanStack Query (React Query) for:
-        - Caching API responses.
-        - Avoiding unnecessary network requests.
-        - Managing loading and error states.
-        - Reusing previously fetched search results.
+            - Caching API responses.
+            - Avoiding unnecessary network requests.
+            - Managing loading and error states.
+            - Reusing previously fetched search results.
 
     Interview-ready summary
         "I would first identify the actual performance bottleneck using React DevTools Profiler. 
@@ -190,13 +190,13 @@ Consider this code:
 
     const handleClick = () => {
         setTimeout(() => {
-        console.log(count);
+            console.log(count);
         }, 3000);
     };
 
     return (
         <button onClick={handleClick}>
-        Click Me
+            Click Me
         </button>
     );
     }
@@ -251,8 +251,8 @@ Consider this code:
 
     return (
         <>
-        <h1>{count}</h1>
-        <button onClick={handleClick}>Increment</button>
+            <h1>{count}</h1>
+            <button onClick={handleClick}>Increment</button>
         </>
     );
     }
@@ -277,7 +277,7 @@ Answer:
                 setCount(prev => prev + 1);
                 setCount(prev => prev + 1);
                 setCount(prev => prev + 1);
-            Now React processes each update using the previous update's result, so output is: 3
+        Now React processes each update using the previous update's result, so output is: 3
 
 
 --------------------------------------------------------------------------------------------------------------------
@@ -288,14 +288,14 @@ Answer:
     Both are React hooks used to handle side effects, but they differ in execution timing.
 
     1. useEffect:
-        - Runs after React commits DOM changes and generally after the browser paints.
-        - Does not block browser painting.
-        - Used for API calls, subscriptions, event listeners, timers, etc.
+            - Runs after React commits DOM changes and generally after the browser paints.
+            - Does not block browser painting.
+            - Used for API calls, subscriptions, event listeners, timers, etc.
 
     2. useLayoutEffect:
-        - Runs synchronously after DOM mutations but before the browser paints.
-        - Blocks browser painting until its callback finishes.
-        - Used when you need to measure DOM elements or synchronously adjust layouts to prevent visual flickering.
+            - Runs synchronously after DOM mutations but before the browser paints.
+            - Blocks browser painting until its callback finishes.
+            - Used when you need to measure DOM elements or synchronously adjust layouts to prevent visual flickering.
 
     Example:
         useEffect(() => {
@@ -321,9 +321,9 @@ Question 8 – React Performance (Intermediate–Advanced)
 
     Would you use Context API or Redux for state management?
         Explain:
-        1. When would you choose Context API?
-        2. When would you choose Redux?
-        3. What performance issues can occur when using Context API?
+            1. When would you choose Context API?
+            2. When would you choose Redux?
+            3. What performance issues can occur when using Context API?
 
 Answer:
     1. Context API:
@@ -355,7 +355,7 @@ Answer:
     1. Controlled Components:
         - Form data is managed by React state.
         - Input value is controlled using value and onChange.
-        - Usefulfor validation and dynamic forms.
+        - Useful for validation and dynamic forms.
 
         Example:
             const [name, setName] = useState("");
@@ -416,10 +416,12 @@ Answer:
          This helps keep applications responsive, especially during complex rendering."
 
     ->Extra:
-        -What is commit phase in react:
-            The commit phase is the step where React takes the UI changes calculated during rendering and applies them to the real browser DOM
-
         -What is rendering phase in react:
+        ----------------------------------
             The render phase is the step where React calls your components to figure out what the UI should look like based on current props, state, 
             and context—without touching the actual DOM yet. 
             Once it calculates the changes, React moves on to the commit phase to update the browser DOM
+
+        -What is commit phase in react:
+        -------------------------------
+            The commit phase is the step where React takes the UI changes calculated during rendering and applies them to the real browser DOM
