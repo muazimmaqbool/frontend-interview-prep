@@ -125,8 +125,8 @@ Answer:
   I address it first. Otherwise, I balance it with feature work by allocating some development time to technical debt in each sprint.
 
   Example:
-    If an old component is making a new feature difficult to build, I would refactor that component first. But if the technical debt has little impact, 
-    I would deliver the business-critical feature and schedule the cleanup for a later sprint.
+    If an old component is making a new feature difficult to build, I would refactor that component first. 
+    But if the technical debt has little impact, I would deliver the business-critical feature and schedule the cleanup for a later sprint.
 
 
 -------------------------------------------------------------------------------------------------------------------------
@@ -216,7 +216,7 @@ Answer:
 Question 10: An admin panel renders 100,000 rows and becomes unusable. How would you improve performance and user experience?
 Answer:
     If an admin panel renders 100,000 rows, I would first avoid rendering all rows at once. 
-    My primary solution would be virtualization/pagination, where only the rows currently visible in the viewport are rendered.
+    My primary solution would be virtualization or pagination, where only the rows currently visible in the viewport are rendered.
 
     ->Approach:
         Virtualize the list/table using libraries like react-window or react-virtualized.
