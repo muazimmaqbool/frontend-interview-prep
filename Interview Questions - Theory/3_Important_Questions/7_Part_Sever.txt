@@ -1,0 +1,33 @@
+Question 1 – React Hooks:
+    What is the difference between useRef and useState?
+    When would you use useRef instead of useState in a real-world React application?
+
+Answer:
+    Difference between useState and useRef:
+        1. useState:
+            - Stores component state.
+            - Updating state triggers a re-render.
+            - Used for values that affect the UI.
+            - Used with controlled Components
+
+        2. useRef:
+            - Stores a mutable value that persists between renders.
+            - Updating .current does not trigger a re-render.
+            - Commonly used for DOM references, timers, and storing previous values.
+            - Used with Uncontrolled Components
+
+    Example:
+        const [count, setCount] = useState(0);
+
+        const countRef = useRef(0);
+
+        // Triggers re-render
+        setCount(count + 1);
+
+        // Does not trigger re-render
+        countRef.current += 1;
+
+
+    Interview summary:
+        "I use useState when a value needs to update the UI, and useRef when I need to persist a value across renders 
+         without triggering a re-render, or directly access a DOM element."

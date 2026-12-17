@@ -967,3 +967,5 @@ Answer:
                  When the connection returns, the application synchronizes the pending data with the backend.
 
     I would also ensure that sensitive medical information is protected when stored locally.
+
+    
