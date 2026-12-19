@@ -34,7 +34,7 @@ Answer:
 
 
 ---------------------------------------------------------------------------------------------------------------------------------
-Question 13 – React Performance:
+Question 2 – React Performance:
     What is code splitting in React, and how do React.lazy() and Suspense help improve application performance?
     Give a practical example.
 
@@ -66,3 +66,50 @@ Answer:
     -> Real-world use case: Lazy loading dashboard pages, admin panels, reports, and other routes that users don't immediately need.
 
     -> Interview summary: Code splitting reduces the initial JavaScript bundle size, while React.lazy() and Suspense make it easy to load components only when needed.
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+Question 3: What is the difference between useEffect cleanup and component unmounting?
+    Consider this example:
+        useEffect(() => {
+            const timer = setInterval(() => {
+                console.log("Running...");
+            }, 1000);
+
+            return () => {
+                clearInterval(timer);
+            };
+        }, []);
+
+
+    Explain:
+    1. When does the cleanup function execute?
+    2. Why is cleanup important?
+    3. What real-world problems can occur if we don't clean up subscriptions, timers, or event listeners?
+
+Answer:
+    > useEffect Cleanup:
+        The cleanup function runs in three situations:
+            1. Before re-running the effect: When its dependencies change.
+            2. On component unmount: When the component is removed from the UI.
+            3. In React Strict Mode (development): React performs an additional setup and cleanup cycle to help detect bugs.
+    
+    > Why is cleanup important?
+        It prevents:
+            - Memory leaks.
+            - Duplicate event listeners.
+            - Unnecessary API subscriptions.
+            - Timers running after a component is removed.
+
+        Example:
+            useEffect(() => {
+                const timer = setInterval(() => {
+                    console.log("Running");
+                }, 1000);
+
+                return () => clearInterval(timer);
+            }, []);
+
+
+    > Interview summary:
+        "Cleanup functions help us release resources and prevent memory leaks. They execute before an effect re-runs and when a component unmounts."
