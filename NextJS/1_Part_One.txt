@@ -185,3 +185,23 @@ Answer:
         }
 
     In current Next.js App Router versions, params is asynchronous and should be awaited.
+
+
+----------------------------------------------------------------------------------------------------------------------------
+Question 9: How do you navigate between pages in Next.js? What is the purpose of the Link component?
+Answer:
+    Next.js provides the Link component for navigation between routes.
+
+    Example:
+        import Link from "next/link";
+        export default function Navbar() {
+            return (
+                <nav>
+                    <Link href="/">Home</Link>
+                    <Link href="/about">About</Link>
+                </nav>
+            );
+        }
+
+    > The Link component enables client-side navigation without performing a full browser page reload in normal client-side navigation.
+    > For programmatic navigation, we can use useRouter from next/navigation inside Client Components.
