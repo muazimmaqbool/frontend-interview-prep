@@ -100,3 +100,31 @@ Answer:
         }
 
     Note: Here, Navbar is shared across the pages rendered inside this layout.
+
+
+--------------------------------------------------------------------------------------------------------------------
+Question 6: What are Server Components and Client Components in Next.js?
+Answer:
+    Server Components:
+        - Render on the server by default.
+        - Can directly access server-side resources.
+        - Cannot use React hooks like useState and useEffect.
+        - Reduce the amount of JavaScript sent to the browser.
+
+    Client Components:
+        - Used when we need interactivity.
+        - Can use React hooks and browser APIs.
+        - Require the "use client" directive.
+
+    Example:
+        "use client";
+        import { useState } from "react";
+        export default function Counter() {
+            const [count, setCount] = useState(0);
+
+            return (
+                <button onClick={() => setCount(count + 1)}>
+                 {count}
+                </button>
+            );
+        }
