@@ -137,3 +137,20 @@ Answer:
                 - Event handlers like onClick.
                 - Browser APIs like localStorage and window.
                 - Client-side interactivity.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+Question 7: What is the difference between SSR, SSG, and CSR?
+Answer:
+    These are different rendering strategies.
+      Rendering	            Explanation
+        SSR	                HTML is generated on the server for each request.
+        SSG	                HTML is generated during the build process.
+        CSR	                UI is rendered in the browser using JavaScript.
+    
+    Example:
+        - SSR: Frequently updated product or news pages.
+        - SSG: Blogs and documentation pages.
+        - CSR: Interactive dashboards and client-side applications.
+
+    Next.js also supports other rendering approaches, including incremental static regeneration.
