@@ -55,3 +55,19 @@ Answer:
 --------------------------------------------------------------------------------------------------------------------------------------------
 Question 4: What is file-based routing in Next.js? How does it work?
 Answer:
+    File-based routing means Next.js automatically creates routes based on the folder and file structure inside the app directory.
+    For example:
+        app/
+        ├── page.tsx
+        ├── about/
+        │    └── page.tsx
+        └── contact/
+            └── page.tsx
+
+
+    This creates three routes:
+        - / → Home page
+        - /about → About page
+        - /contact → Contact page
+        
+    We don't need to configure a routing library like React Router.
