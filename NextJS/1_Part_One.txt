@@ -4,15 +4,18 @@ Answer:
 
     React helps us build user interfaces, 
     while Next.js provides additional features such as:
-        - File-based routing.
+        - File-based routing. - Automatically creates routes based on folders and files.
         - Server-side rendering (SSR).
         - Static site generation (SSG).
         - Server Components and Client Components.
-        - API routes.
-        - Image optimization.
+        - API routes. - Build backend API endpoints.
+        - Image optimization. - Optimize images using the Image component.
         - Metadata and SEO.
         - Data fetching and caching.
         - Backend functionality.
+        - Code Splitting. -Load JavaScript only when required.
+
+    Note: Next.js performs automatic code splitting out of the box without requiring any extra configuration.
 
     In simple words: React is a library for building UI, whereas Next.js is a framework that provides tools and structure to build complete web applications.
 
@@ -50,3 +53,5 @@ Answer:
 
 
 --------------------------------------------------------------------------------------------------------------------------------------------
+Question 4: What is file-based routing in Next.js? How does it work?
+Answer:
