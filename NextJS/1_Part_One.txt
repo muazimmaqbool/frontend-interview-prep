@@ -154,3 +154,34 @@ Answer:
         - CSR: Interactive dashboards and client-side applications.
 
     Next.js also supports other rendering approaches, including incremental static regeneration.
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+Question 8: How do you create dynamic routes in Next.js?
+Answer:
+    We create dynamic routes using square brackets in folder names.
+
+    Example:
+        app/
+        └── users/
+            └── [id]/
+                └── page.tsx
+
+    This creates dynamic URLs such as:
+        /users/1
+        /users/2
+        /users/100
+
+
+    To access the dynamic parameter:
+        type Props = {
+            params: Promise<{ id: string }>;
+        };
+
+        export default async function UserPage({ params }: Props) {
+            const { id } = await params;
+
+            return <h1>User ID: {id}</h1>;
+        }
+
+    In current Next.js App Router versions, params is asynchronous and should be awaited.
