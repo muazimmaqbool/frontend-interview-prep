@@ -69,5 +69,34 @@ Answer:
         - / → Home page
         - /about → About page
         - /contact → Contact page
-        
+
     We don't need to configure a routing library like React Router.
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Question 5: What is the difference between page.tsx and layout.tsx?
+Answer:
+    page.tsx:
+        - Defines the UI for a particular route.
+        - Makes the route publicly accessible.
+
+    layout.tsx:
+        - Defines shared UI between multiple pages.
+        - Preserves its state during navigation between routes using that layout.
+        - Can contain components like Navbar, Sidebar, and Footer.
+
+    Example:
+        // app/layout.tsx
+
+        export default function RootLayout({children,}: {children: React.ReactNode;}) {
+            return (
+                <html lang="en">
+                    <body>
+                        <Navbar />
+                        {children}
+                    </body>
+                </html>
+            );
+        }
+
+    Note: Here, Navbar is shared across the pages rendered inside this layout.
