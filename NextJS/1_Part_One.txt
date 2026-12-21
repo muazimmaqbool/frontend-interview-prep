@@ -128,3 +128,12 @@ Answer:
                 </button>
             );
         }
+
+    Sub Question: What is the purpose of the "use client" directive?
+    Answer:
+        "use client" tells Next.js that a component and its imported dependency tree belong to the client-side module graph.
+            We use it when a component needs:
+                - React hooks like useState and useEffect.
+                - Event handlers like onClick.
+                - Browser APIs like localStorage and window.
+                - Client-side interactivity.
