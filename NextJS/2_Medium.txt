@@ -44,6 +44,30 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 2: How does data fetching work in Next.js App Router? How is it different from data fetching in traditional React applications using useEffect?
 Answer:
+    In Next.js App Router, we can fetch data directly inside asynchronous Server Components using fetch().
+
+    Example:
+        export default async function UsersPage() {
+            const response = await fetch("https://api.example.com/users");
+            const users = await response.json();
+            return (
+                <div>
+                    {users.map((user: any) => (
+                        <p key={user.id}>{user.name}</p>
+                    ))}
+                </div>
+            );
+        }
+
+    Difference between React and Next.js:
+        - In traditional React, we commonly use useEffect to fetch initial data on the client.
+        - In Next.js, we can fetch data on the server before rendering the page.
+        - Next.js supports server-side data fetching and caching.
+        - Client-side libraries like React Query can still be used when we need client-side caching, background refetching, or mutations.
+
+    Important:
+        Real-world example: For a patient dashboard, I can fetch initial patient data on the server and 
+                            use React Query for client-side updates and background synchronization.
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
