@@ -1,0 +1,47 @@
+Question 1: What is the difference between Server Components and Client Components? When would you use each in a real-world application?
+Answer:
+    
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 2: How does data fetching work in Next.js App Router? How is it different from data fetching in traditional React applications using useEffect?
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 3: What is caching in Next.js? Explain how caching works for fetch() requests and how you can control it.
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 4: What are Server Actions in Next.js? How are they different from API routes, and when would you use them?
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 5: What is middleware in Next.js? How can you use it for authentication and route protection?
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 6: How do you handle authentication in Next.js? Explain how you would implement JWT authentication using HTTP-only cookies.
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 7: What is the difference between useRouter, usePathname, and useSearchParams in Next.js?
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 8: What are dynamic routes and catch-all routes in Next.js? Explain with examples.
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 9: How do you handle loading states and errors in Next.js App Router? Explain loading.tsx, error.tsx, and not-found.tsx.
+Answer:
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 10: How do you optimize performance in a Next.js application? Explain image optimization, code splitting, lazy loading, and server-side rendering.
+Answer:
