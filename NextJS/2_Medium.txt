@@ -1,6 +1,45 @@
 Question 1: What is the difference between Server Components and Client Components? When would you use each in a real-world application?
 Answer:
-    
+    Next.js uses Server Components by default in the App Router. 
+        > Server Components render on the server, 
+        > while Client Components are used for interactive functionality in the browser.
+
+    Server Components:
+        - Can directly access databases and server-side resources.
+        - Cannot use React hooks like useState and useEffect.
+        - Reduce client-side JavaScript.
+    Client Components:
+        - Support React hooks and event handlers.
+        - Can access browser APIs.
+        - Require the "use client" directive.
+
+    Example:
+        // Server Component
+        export default async function Users() {
+            const users = await getUsers();
+
+            return <UserList users={users} />;
+        }
+
+
+        // Client Component
+        "use client";
+
+        import { useState } from "react";
+        export default function Counter() {
+            const [count, setCount] = useState(0);
+
+            return (
+                <button onClick={() => setCount(count + 1)}>
+                    {count}
+                </button>
+            );
+        }
+
+    Important:
+        Real-world example: In a dashboard, I would fetch patient records using a Server Component and 
+                            use Client Components for search, filters, and interactive forms.
+
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 2: How does data fetching work in Next.js App Router? How is it different from data fetching in traditional React applications using useEffect?
