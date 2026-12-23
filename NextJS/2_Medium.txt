@@ -73,8 +73,36 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 3: What is caching in Next.js? Explain how caching works for fetch() requests and how you can control it.
 Answer:
+    Caching means storing previously fetched or generated data so that we don't need to perform the same operation repeatedly.
+    
+    > Next.js provides different caching mechanisms:
+        1. Request Memoization: Deduplicates identical GET fetch requests during a single React component render pass.
+        2. Data Cache: Stores eligible server-side fetch results across requests.
+        3. Full Route Cache: Stores statically rendered route output.
+        4. Router Cache: Stores previously visited route segments on the client.
+
+    > We can control fetch caching using options.:
+        // Always fetch fresh data
+            const response = await fetch(url, {
+                cache: "no-store",
+            });
 
 
+        // Cache and revalidate after 60 seconds
+            const response = await fetch(url, {
+                next: {
+                    revalidate: 60,
+                },
+            });
+
+    > Real-world example:
+        - Static blog content can be cached.
+        - Frequently changing patient information should use fresh data.
+        - Product listings can use time-based revalidation.
+
+    Important: Next.js caching defaults have changed across versions. Explicitly configure caching based on your requirements rather than assuming every fetch is cached.
+
+    
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 4: What are Server Actions in Next.js? How are they different from API routes, and when would you use them?
 Answer:
