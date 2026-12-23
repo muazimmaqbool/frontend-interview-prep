@@ -102,16 +102,61 @@ Answer:
 
     Important: Next.js caching defaults have changed across versions. Explicitly configure caching based on your requirements rather than assuming every fetch is cached.
 
-    
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 4: What are Server Actions in Next.js? How are they different from API routes, and when would you use them?
 Answer:
+    Server Actions are asynchronous server-side functions that allow Client or Server Components to execute server-side operations.
+
+    They are useful for operations like:
+        - Creating records.
+        - Updating user information.
+        - Submitting forms.
+        - Deleting data.
+
+    Example:
+        // app/actions/user.ts
+        "use server";
+
+        export async function createUser(formData: FormData) {
+            const name = formData.get("name");
+
+            // Save user to database
+            console.log(name);
+        }
+
+
+        Using the Server Action:
+            import { createUser } from "@/app/actions/user";
+            export default function UserForm() {
+                return (
+                    <form action={createUser}>
+                        <input name="name" />
+                        <button type="submit">Create User</button>
+                    </form>
+                );
+            }
+
+
+    > Difference:
+        Server Actions	                                            API Routes
+        ------------------------------------------------------------------------------------------------
+        Used for server-side mutations and operations	        Used to expose HTTP endpoints
+        Can be called directly from forms or components	        Called through HTTP requests
+        Integrated with Next.js	                                Can serve external clients too
+        Support revalidation integration	                    Revalidation must be triggered explicitly when needed
+
+    > When to use:
+        - Server Actions for internal application operations.
+        - API Routes when building REST APIs for mobile apps, external clients, or third-party integrations.
+
+    Remember: Server Actions must always validate input and authenticate and authorize the user. They are not automatically secure just because they run on the server.
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 5: What is middleware in Next.js? How can you use it for authentication and route protection?
 Answer:
-
+    
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 6: How do you handle authentication in Next.js? Explain how you would implement JWT authentication using HTTP-only cookies.
