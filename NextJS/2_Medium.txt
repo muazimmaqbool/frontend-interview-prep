@@ -156,7 +156,42 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 5: What is middleware in Next.js? How can you use it for authentication and route protection?
 Answer:
-    
+    Middleware allows us to execute logic before a request is completed.
+
+    It can be used for:
+        - Authentication checks.
+        - Redirecting users.
+        - URL rewrites.
+        - Request filtering.
+
+    Example:
+        // middleware.ts
+        import { NextRequest, NextResponse } from "next/server";
+
+        export function middleware(request: NextRequest) {
+            const token = request.cookies.get("token")?.value;
+
+            if (!token) {
+                return NextResponse.redirect(
+                    new URL("/login", request.url)
+                );
+            }
+
+            return NextResponse.next();
+        }
+
+        export const config = {
+            matcher: ["/dashboard/:path*"],
+        };
+
+
+    Here, unauthenticated users are redirected to the login page when accessing dashboard routes.
+
+    Important: Checking whether a cookie exists is not enough to authenticate a user. 
+                The token must be validated, and authorization must also be enforced inside protected server-side operations and data-access functions.
+
+    Also, in newer Next.js versions, Middleware has been renamed to Proxy. The concept and filename depend on the version being used.
+
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 6: How do you handle authentication in Next.js? Explain how you would implement JWT authentication using HTTP-only cookies.
