@@ -314,8 +314,48 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 9: How do you handle loading states and errors in Next.js App Router? Explain loading.tsx, error.tsx, and not-found.tsx.
 Answer:
+    Next.js provides special files for handling loading states, errors, and missing pages.
+
+    1. loading.tsx
+        Displays a loading UI while a route segment is loading.
+            export default function Loading() {
+                return <p>Loading...</p>;
+            }
+
+
+    2. error.tsx
+        Handles errors in a route segment. It must be a Client Component.
+            "use client";
+
+            export default function Error({reset,}: {error: Error;reset: () => void;}) {
+                return (
+                    <div>
+                        <p>Something went wrong!</p>
+                        <button onClick={() => reset()}>
+                            Try Again
+                        </button>
+                    </div>
+                );
+            }
+
+
+    3. not-found.tsx
+        Displays a custom UI when a requested resource or route cannot be found.
+            export default function NotFound() {
+                return <h1>Page Not Found</h1>;
+            }
+
+        We can trigger it programmatically using:
+            import { notFound } from "next/navigation";
+            if (!user) {
+                notFound();
+            }
+
+
+    Note: Real-world example: In a patient management application, I would show skeleton loaders while fetching records, an error UI if the API fails, and a not-found page if the requested patient doesn't exist.
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 10: How do you optimize performance in a Next.js application? Explain image optimization, code splitting, lazy loading, and server-side rendering.
 Answer:
+    
