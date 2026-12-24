@@ -358,4 +358,40 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 10: How do you optimize performance in a Next.js application? Explain image optimization, code splitting, lazy loading, and server-side rendering.
 Answer:
-    
+    Next.js provides several features to improve application performance.
+    Some important techniques are:
+
+    1. Image Optimization
+        Use the built-in Image component to optimize image loading.
+            import Image from "next/image";
+            <Image
+                src="/profile.png"
+                alt="Profile"
+                width={300}
+                height={300}
+            />
+
+    2. Code Splitting
+        Next.js automatically splits JavaScript into smaller bundles based on routes.
+
+    3. Lazy Loading
+        Load components only when required.
+        "use client";
+
+        import dynamic from "next/dynamic";
+
+        const Chart = dynamic(() => import("./Chart"),{
+            loading: () => <p>Loading chart...</p> }
+        );
+
+
+    4. Server Components
+        Keep components on the server when interactivity is not required, reducing client-side JavaScript.
+
+    5. Caching
+        Cache data that doesn't change frequently to reduce unnecessary API calls.
+
+    6. Font Optimization
+        Use next/font to optimize font loading and avoid unnecessary external font requests.
+
+    Note: Real-world example: In a healthcare dashboard, I would lazy-load heavy charts, optimize medical images, paginate large patient lists, and keep data-fetching logic on the server wherever appropriate.
