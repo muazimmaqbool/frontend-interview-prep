@@ -196,6 +196,39 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 6: How do you handle authentication in Next.js? Explain how you would implement JWT authentication using HTTP-only cookies.
 Answer:
+    I would implement authentication using JWT stored in HTTP-only cookies.
+
+        The flow would be:
+            1. User submits login credentials.
+            2. Server validates the credentials.
+            3. Server generates a JWT.
+            4. JWT is stored in an HTTP-only cookie.
+            5. Browser automatically sends the cookie with matching requests.
+            6. Server validates the token before allowing access to protected resources.
+            7. On logout, the cookie is cleared.
+
+        Example of setting a cookie:
+            "use server";
+            import { cookies } from "next/headers";
+
+            export async function login(token: string) {
+                const cookieStore = await cookies();
+
+                cookieStore.set("token", token, {
+                    httpOnly: true,
+                    secure: process.env.NODE_ENV === "production",
+                    sameSite: "lax",
+                    path: "/",
+                    maxAge: 60 * 60,
+                });
+            }
+
+        Why HTTP-only cookies?
+            - JavaScript cannot directly access them.
+            - They reduce the risk of token theft through XSS.
+            - The browser automatically sends them with matching requests.
+        
+        We should also consider CSRF protection, token expiration, refresh-token rotation, and secure cookie configuration.
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
