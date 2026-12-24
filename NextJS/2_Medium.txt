@@ -269,6 +269,46 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 8: What are dynamic routes and catch-all routes in Next.js? Explain with examples.
 Answer:
+    Dynamic routes allow us to create pages based on dynamic URL parameters.
+
+    > Dynamic route:
+        We use square brackets in folder names.
+            app/
+                users/
+                    [id]/
+                    page.tsx
+
+        This handles URLs like:
+            /users/1
+            /users/2
+            /users/100
+
+
+        Accessing the parameter:
+            export default async function UserPage({params,}: {params: Promise<{ id: string }>;}) {
+                const { id } = await params;
+
+                return <h1>User ID: {id}</h1>;
+            }
+
+
+    > Catch-all routes:
+        We use three dots inside square brackets.
+            app/
+                docs/
+                    [...slug]/
+                        page.tsx
+
+
+        This handles:
+            /docs/react
+            /docs/react/hooks
+            /docs/react/hooks/use-state
+
+        The slug parameter is an array of strings.
+
+        > Optional catch-all routes: [[...slug]]
+            This also matches /docs without requiring any slug parameter.
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
