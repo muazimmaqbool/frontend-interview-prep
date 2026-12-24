@@ -234,6 +234,36 @@ Answer:
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Question 7: What is the difference between useRouter, usePathname, and useSearchParams in Next.js?
 Answer:
+    These are navigation hooks provided by Next.js through next/navigation.
+        Hook	                        Purpose
+        useRouter()	                Programmatic navigation
+        usePathname()	            Gets the current URL pathname
+        useSearchParams()	        Reads URL query parameters
+
+    Example:
+        "use client";
+        import {useRouter,usePathname,useSearchParams,} from "next/navigation";
+
+        export default function Example() {
+            const router = useRouter();
+            const pathname = usePathname();
+            const searchParams = useSearchParams();
+
+            const search = searchParams.get("search");
+
+            return (
+                <div>
+                    <p>{pathname}</p>
+                    <p>{search}</p>
+
+                    <button onClick={() => router.push("/dashboard")}>
+                        Dashboard
+                    </button>
+                </div>
+            );
+        }
+
+        Real-world example: In a dashboard, I can use useSearchParams() to manage filters and pagination through URL query parameters, making the filtered view shareable.
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
