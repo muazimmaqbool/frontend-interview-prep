@@ -33,3 +33,8 @@ Answer:
                 and use Client Components for interactive filters, search, and appointment management.
 
         This allows me to reduce unnecessary client-side JavaScript while keeping the application interactive.
+
+    > Extra and Important:
+        Do next.js send js also? And: Yes, Next.js still sends JavaScript to the browser, even though it renders a lot of your application on the server.
+        While traditional React sends the entire app's JavaScript bundle to build the page from scratch in the browser, 
+        Next.js sends much less JS—only what is strictly necessary to power the framework and interactive parts of your UI.
