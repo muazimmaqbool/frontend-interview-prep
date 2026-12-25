@@ -1,0 +1,35 @@
+Question 1: Rendering Architecture
+    Explain how Next.js App Router renders a page internally. What happens from the initial request until the page becomes interactive in the browser?
+    Topics to understand:
+        - React Server Components (RSC)
+        - Server-side rendering
+        - HTML generation
+        - RSC Payload
+        - Hydration
+        - Streaming and Suspense
+
+Answer:
+    > When a user requests a page in Next.js, the request is processed on the server. 
+      Next.js renders Server Components, generates HTML, and sends the response to the browser.
+
+    > The rendering process involves several steps:
+        1. Request: The browser requests a URL.
+        2. Server Rendering: Next.js executes Server Components and fetches required data.
+        3. HTML Generation: React generates HTML for the initial page.
+        4. RSC Payload: Next.js also generates a React Server Component payload containing the 
+                        rendered Server Component output, Client Component references, and props passed to Client Components.
+        5. Browser Rendering: The browser displays the received HTML.
+        6. Hydration: React uses JavaScript to hydrate Client Components and attach event handlers.
+        7. Interactivity: The user can now interact with buttons, forms, and other interactive components.
+
+    > Important concepts:
+        - Server Components execute on the server.
+        - Client Components can be prerendered on the server and then hydrated in the browser.
+        - The RSC payload helps React understand the component tree and update it during navigation.
+        - Streaming allows parts of the page to arrive progressively instead of waiting for everything.
+
+    > Interview example:
+        Suppose I'm building a patient dashboard. I would fetch the initial patient information using Server Components 
+                and use Client Components for interactive filters, search, and appointment management.
+
+        This allows me to reduce unnecessary client-side JavaScript while keeping the application interactive.
