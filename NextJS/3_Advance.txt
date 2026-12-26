@@ -38,3 +38,73 @@ Answer:
         Do next.js send js also? And: Yes, Next.js still sends JavaScript to the browser, even though it renders a lot of your application on the server.
         While traditional React sends the entire app's JavaScript bundle to build the page from scratch in the browser, 
         Next.js sends much less JS—only what is strictly necessary to power the framework and interactive parts of your UI.
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+Question 2: How would you decide which components should be Server Components and which should be Client Components in a large dashboard?
+Answer:
+    My approach would be to keep components as Server Components by default and introduce Client Components only where interactivity is required.
+    I would divide the application based on responsibilities.
+    
+    > Server Components:
+        - Fetching initial data.
+        - Reading data from databases or backend services.
+        - Rendering static information.
+        - Handling server-side business logic.
+
+    > Client Components:
+        - Search and filters.
+        - Interactive charts.
+        - Forms with client-side validation.
+        - Modals and dropdowns.
+        - Components using React hooks.
+        - Real-time UI interactions.
+
+    > Example architecture:
+        Dashboard
+            │
+            ├── DashboardHeader (Server)
+            │
+            ├── PatientStatistics (Server)
+            │
+            ├── PatientFilters (Client)
+            │
+            ├── PatientTable (Server)
+            │
+            └── AppointmentChart (Client)
+
+    > Example:
+        // Server Component
+            export default async function Dashboard() {
+                const patients = await getPatients();
+
+                return (
+                    <div>
+                        <h1>Patient Dashboard</h1>
+                            <PatientFilters />
+                        <PatientTable patients={patients} />
+                    </div>
+                );
+            }
+
+        // Client Component
+        "use client";
+        import { useState } from "react";
+
+        export default function PatientFilters() {
+            const [search, setSearch] = useState("");
+
+            return (
+                <input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search patients"
+                />
+            );
+        }
+
+    > Important architectural decision:
+        I would avoid putting "use client" in a parent component unnecessarily because its imported dependency tree becomes part of the client module graph.
+        Instead, I would isolate interactivity into smaller components.
+        
+        Interview takeaway: Server Components should handle server-side rendering and data access, while Client Components should handle browser-side interactivity
