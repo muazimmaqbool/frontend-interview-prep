@@ -106,5 +106,68 @@ Answer:
     > Important architectural decision:
         I would avoid putting "use client" in a parent component unnecessarily because its imported dependency tree becomes part of the client module graph.
         Instead, I would isolate interactivity into smaller components.
-        
+
         Interview takeaway: Server Components should handle server-side rendering and data access, while Client Components should handle browser-side interactivity
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+Question 3: How would you design a caching and revalidation strategy for an e-commerce application?
+Answer:
+    I would first identify which data changes frequently and which data remains relatively stable.
+    I wouldn't apply the same caching strategy to every API.
+
+    For example:
+        Data	                                                  Strategy
+        -----------------------------------------------------------------------------
+        Product descriptions	                                   Cache
+        Product images	                                           Cache
+        Product prices	                                           Short-lived cache or fresh fetch
+        Inventory	                                               Fresh or carefully revalidated data
+        User cart	                                               User-specific, dynamic data
+        Orders	                                                   Fresh, authorized data
+
+    > Next.js provides multiple caching mechanisms.
+
+        1. Data Cache:
+                Stores eligible server-side data-fetching results.
+                    const products = await fetch("https://api.example.com/products",{
+                            next: {
+                                revalidate: 3600,
+                                tags: ["products"],
+                            },
+                        }
+                    );
+
+                Here, the data can be revalidated after 3600 seconds.
+
+        2. Time-based Revalidation:
+                Useful when data doesn't need immediate updates.
+                    const products = await fetch(url, {
+                        next: {
+                            revalidate: 60,
+                        },
+                    });
+
+        3. On-demand Revalidation:
+                Useful when an administrator updates product information.
+                    "use server";
+                    import { revalidateTag } from "next/cache";
+
+                    export async function updateProduct() {
+                        // Update product in database
+
+                        revalidateTag("products", "max");
+                    }
+
+        4. Router Cache:
+            Next.js also maintains previously visited route segments on the client to improve navigation.
+                My architectural approach:
+                    - Cache relatively static product information.
+                    - Use shorter freshness windows for prices.
+                    - Avoid serving outdated inventory when it could lead to incorrect purchases.
+                    - Revalidate relevant data after mutations.
+                    - Never share user-specific data through an improperly scoped cache.
+
+    Important: Caching behavior and defaults differ across Next.js versions. 
+               For inventory and financial operations, I would rely on authoritative backend/database checks rather 
+               than treating cache freshness as a correctness guarantee.
